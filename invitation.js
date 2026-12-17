@@ -10,46 +10,48 @@ var EVENTS = [
     loc:"TR Farm Resort & Convention, Madikonda",
     venue:"TR Farm Resort & Convention, near Yellamma Temple, Madikonda, Dharmasagar, Telangana 506142, India",
     dir:"https://www.google.com/maps/dir/?api=1&destination=TR+Farm+Resort+%26+Convention%2C+near+Yellamma+Temple%2C+Madikonda%2C+Dharmasagar%2C+Telangana+506142%2C+India",
-    desc:"The celebrations open in shades of yellow. Family and friends anoint Chakritha and Shiva with haldi for a golden glow, while intricate mehndi winds its way across joyful hands — with music, laughter and marigolds everywhere." },
+    desc:"The celebrations open in shades of yellow. Family and friends anoint Shri Hindu and Kalyan with haldi for a golden glow, while intricate mehndi winds its way across joyful hands — with music, laughter and marigolds everywhere." },
   { name:"Pellikoduku", dow:"Wednesday", dateLabel:"December 2, 2026", iso:"20261202", endIso:"20261203",
     note:"The groom is honoured at home",
-    desc:"In this cherished Telugu tradition, Shiva is ceremonially prepared as the groom — blessed by elders, adorned with turmeric and kumkum, and showered with the love of his family as the wedding draws near." },
+    desc:"In this cherished Telugu tradition, Kalyan is ceremonially prepared as the groom — blessed by elders, adorned with turmeric and kumkum, and showered with the love of his family as the wedding draws near." },
   { name:"Pellikuthuru", dow:"Thursday", dateLabel:"December 3, 2026", iso:"20261203", endIso:"20261204",
     note:"The bride is honoured at home",
-    desc:"Chakritha takes her turn in the spotlight as she is lovingly made the bride — surrounded by the women of her family, sacred blessings, flowers and song, one day before she begins her new journey." },
-  { name:"The Wedding", dow:"Friday", dateLabel:"December 4, 2026 · 9:15 AM", iso:"20261204T034500Z", endIso:"20261204T071500Z", timed:true, wedding:true,
-    note:"The muhurtham — Chakritha weds Shiva",
-    loc:"P G R Gardens, Hanamkonda",
-    dir:"https://www.google.com/maps/dir/?api=1&destination=P+G+R+Gardens%2C+100+ft+Road%2C+Fathima+Nagar%2C+Kakatiya+University+Bypass+Rd%2C+Hanamkonda%2C+Telangana+506004",
-    desc:"Beneath a marigold-draped mandap at P G R Gardens, Chakritha and Shiva exchange garlands and sacred vows at the auspicious hour of 9:15 AM, as the mangalsutra is tied and two families become one." },
+    desc:"Shri Hindu takes her turn in the spotlight as she is lovingly made the bride — surrounded by the women of her family, sacred blessings, flowers and song, as she prepares for her wedding." },
+  { name:"The Wedding", dow:"Thursday", dateLabel:"December 31, 2026 · 10:32 AM", iso:"20261231T050200Z", timed:true, wedding:true,
+    note:"Sumuhurtham at 10:32 AM IST, Kumbha Lagnam. Lunch follows.",
+    loc:"Vasudha Convention, Karimnagar",
+    venue:"Vasudha Convention, Jagityal Road, Deshrajpally X Road, Karimnagar, Telangana",
+    dir:"https://www.google.com/maps/dir/?api=1&destination=Vasudha+Convention%2C+Jagityal+Road%2C+Deshrajpally+X+Road%2C+Karimnagar%2C+Telangana",
+    desc:"Please join us as Shri Hindu Reddy and Kalyan Reddy exchange vows during Kumbha Lagnam. Stay for lunch with both families after the ceremony." },
   { name:"Reception", dow:"Sunday", dateLabel:"December 6, 2026 · 7:00 PM", iso:"20261206T133000Z", endIso:"20261206T163000Z", timed:true,
     note:"An evening of blessings and feast",
     loc:"Lakshmi Narasimha Gardens, Haliya",
     dir:"https://maps.app.goo.gl/jmcQPvgoagBtxGNc9?g_st=ic",
     venue:"Lakshmi Narasimha Gardens, Haliya, Nalgonda, Telangana",
-    desc:"The newlyweds welcome you once more — this time as husband and wife. Join us at Lakshmi Narasimha Gardens, Haliya, for an evening of blessings, photographs, a grand feast and the first celebration of Chakritha and Shiva's married life." }
+    desc:"Join Shri Hindu and Kalyan for an evening of blessings, photographs and a feast in Haliya." }
 ];
 
 /* ============ ICS (Add to Calendar) ============ */
 function downloadICS(ev){
   function esc(s){ return s.replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n"); }
   var dt = ev.timed
-    ? "DTSTART:" + ev.iso + "\r\nDTEND:" + ev.endIso
+    ? "DTSTART:" + ev.iso + (ev.endIso ? "\r\nDTEND:" + ev.endIso : "")
     : "DTSTART;VALUE=DATE:" + ev.iso + "\r\nDTEND;VALUE=DATE:" + ev.endIso;
   var ics = [
-    "BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//ChakrithaShiva//Wedding//EN",
+    "BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//ShriHinduKalyan//Wedding//EN",
     "BEGIN:VEVENT",
-    "UID:" + ev.iso + "-chakritha-shiva@wedding",
+    "DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").split(".")[0]+"Z",
+    "UID:" + ev.iso + "-shri-hindu-kalyan@wedding",
     dt,
-    "SUMMARY:" + esc(ev.name + " — Chakritha & Shiva's Wedding"),
+    "SUMMARY:" + esc(ev.name + " — Shri Hindu & Kalyan's Wedding"),
     "LOCATION:" + esc(ev.venue || ev.loc || ""),
-    "DESCRIPTION:" + esc(ev.note + ". Chakritha & Shiva wedding celebrations."),
+    "DESCRIPTION:" + esc(ev.note + ". Shri Hindu & Kalyan wedding celebrations."),
     "END:VEVENT","END:VCALENDAR"
   ].join("\r\n");
   var blob = new Blob([ics], { type:"text/calendar" });
   var a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = ev.name.replace(/[^a-z0-9]+/gi,"-").toLowerCase() + "-chakritha-shiva.ics";
+  a.download = ev.name.replace(/[^a-z0-9]+/gi,"-").toLowerCase() + "-shri-hindu-kalyan.ics";
   document.body.appendChild(a); a.click();
   setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
 }
@@ -96,10 +98,13 @@ $('replay').onclick=()=>{
  song.pause();song.currentTime=0;$('inside').hidden=true;
  document.querySelectorAll('.reveal').forEach(el=>{observe.unobserve(el);el.classList.remove('in')});
  $('cover').classList.remove('opening');$('cover').hidden=false;$('enter').disabled=false;
- $('petals').style.opacity='1';history.replaceState(null,'',location.pathname);$('enter').focus({preventScroll:true});show(false);
+ $('petals').style.opacity='1';history.replaceState(null,'',location.pathname);$('enter').focus({preventScroll:true});
 };
-const dots=[...document.querySelectorAll('.switch button')];
-function show(back){$('flip').classList.toggle('back',back);dots.forEach((el,i)=>{el.setAttribute('aria-pressed',String(!!i===back));$('flip').querySelectorAll('img')[i].setAttribute('aria-hidden',String(!!i!==back))})}
-dots.forEach((el,i)=>el.onclick=()=>show(!!i));show(false);
-$('flip').onclick=()=>show(!$('flip').classList.contains('back'));
+
+const wedding=EVENTS.find(ev=>ev.wedding);
+$('save').onclick=()=>downloadICS(wedding);
+$('route').href=wedding.dir;
+const viewer=$('viewer');
+$('portrait').onclick=()=>viewer.showModal();
+viewer.onclick=e=>{if(e.target.tagName!=="IMG")viewer.close()};
 })();
