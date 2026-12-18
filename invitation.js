@@ -4,34 +4,6 @@
 var $ = function(id){ return document.getElementById(id); };
 
 /* ============ DATA ============ */
-var EVENTS = [
-  { name:"Haldi & Mehndi", dow:"Monday", dateLabel:"November 30, 2026", iso:"20261130", endIso:"20261201",
-    note:"Turmeric blessings and henna artistry",
-    loc:"TR Farm Resort & Convention, Madikonda",
-    venue:"TR Farm Resort & Convention, near Yellamma Temple, Madikonda, Dharmasagar, Telangana 506142, India",
-    dir:"https://www.google.com/maps/dir/?api=1&destination=TR+Farm+Resort+%26+Convention%2C+near+Yellamma+Temple%2C+Madikonda%2C+Dharmasagar%2C+Telangana+506142%2C+India",
-    desc:"The celebrations open in shades of yellow. Family and friends anoint Shri Hindu and Kalyan with haldi for a golden glow, while intricate mehndi winds its way across joyful hands — with music, laughter and marigolds everywhere." },
-  { name:"Pellikoduku", dow:"Wednesday", dateLabel:"December 2, 2026", iso:"20261202", endIso:"20261203",
-    note:"The groom is honoured at home",
-    desc:"In this cherished Telugu tradition, Kalyan is ceremonially prepared as the groom — blessed by elders, adorned with turmeric and kumkum, and showered with the love of his family as the wedding draws near." },
-  { name:"Pellikuthuru", dow:"Thursday", dateLabel:"December 3, 2026", iso:"20261203", endIso:"20261204",
-    note:"The bride is honoured at home",
-    desc:"Shri Hindu takes her turn in the spotlight as she is lovingly made the bride — surrounded by the women of her family, sacred blessings, flowers and song, as she prepares for her wedding." },
-  { name:"The Wedding", dow:"Thursday", dateLabel:"December 31, 2026 · 10:32 AM", iso:"20261231T050200Z", timed:true, wedding:true,
-    note:"Sumuhurtham at 10:32 AM IST, Kumbha Lagnam. Lunch follows.",
-    loc:"Vasudha Convention, Karimnagar",
-    venue:"Vasudha Convention, Jagityal Road, Deshrajpally X Road, Karimnagar, Telangana",
-    dir:"https://www.google.com/maps/dir/?api=1&destination=Vasudha+Convention%2C+Jagityal+Road%2C+Deshrajpally+X+Road%2C+Karimnagar%2C+Telangana",
-    desc:"Please join us as Shri Hindu Reddy and Kalyan Reddy exchange vows during Kumbha Lagnam. Stay for lunch with both families after the ceremony." },
-  { name:"Reception", dow:"Sunday", dateLabel:"December 6, 2026 · 7:00 PM", iso:"20261206T133000Z", endIso:"20261206T163000Z", timed:true,
-    note:"An evening of blessings and feast",
-    loc:"Lakshmi Narasimha Gardens, Haliya",
-    dir:"https://maps.app.goo.gl/jmcQPvgoagBtxGNc9?g_st=ic",
-    venue:"Lakshmi Narasimha Gardens, Haliya, Nalgonda, Telangana",
-    desc:"Join Shri Hindu and Kalyan for an evening of blessings, photographs and a feast in Haliya." }
-];
-
-/* ============ ICS (Add to Calendar) ============ */
 function downloadICS(ev){
   function esc(s){ return s.replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n"); }
   var dt = ev.timed
@@ -41,12 +13,12 @@ function downloadICS(ev){
     "BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//ShriHinduKalyan//Wedding//EN",
     "BEGIN:VEVENT",
     "DTSTAMP:"+new Date().toISOString().replace(/[-:]/g,"").split(".")[0]+"Z",
-    "UID:" + ev.iso + "-shri-hindu-kalyan@wedding",
+    "UID:" + ev.name + ev.iso + "-shri-hindu-kalyan@wedding",
     dt,
     "SUMMARY:" + esc(ev.name + " — Shri Hindu & Kalyan's Wedding"),
     "LOCATION:" + esc(ev.venue || ev.loc || ""),
-    "DESCRIPTION:" + esc(ev.note + ". Shri Hindu & Kalyan wedding celebrations."),
-    "END:VEVENT","END:VCALENDAR"
+    "DESCRIPTION:" + esc("#HinduKalyanam • " + ev.dir),
+    "URL:"+ev.dir,"END:VEVENT","END:VCALENDAR"
   ].join("\r\n");
   var blob = new Blob([ics], { type:"text/calendar" });
   var a = document.createElement("a");
@@ -56,24 +28,56 @@ function downloadICS(ev){
   setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
 }
 
+
 const reduced=matchMedia('(prefers-reduced-motion:reduce)');
-const labels=['పసుపు, గోరింటాకు','పెళ్లికొడుకు','పెళ్లికూతురు','శుభ వివాహం','విందు'];
-EVENTS.forEach((ev,i)=>{
+const EVENTS=JSON.parse($('dates').textContent).map(([name,te,date,time,place,address,map,iso,endIso])=>{
+ const dir="https://maps.app.goo.gl/"+map;
+ const ev={name,dir,iso,endIso,timed:!!time,venue:place+", "+address,wedding:name==="Pelli"};
  const item=document.createElement('article');
- item.className="reveal";
- item.innerHTML=`<button aria-controls="event${i}" aria-expanded="${!!ev.wedding}"><span class="whenline">${ev.dow}<br>${ev.dateLabel}</span><span class="eventname">${ev.name}<small lang="te">${labels[i]}</small></span></button>
- <div class="drawer" id="event${i}"><div><p>${ev.desc}</p>${ev.loc?'<strong>'+ev.loc+'</strong>':''}<div class="actions"><button>Add to Calendar</button>${ev.dir?'<a href="'+ev.dir+'" target="_blank" rel="noopener">Get Directions</a>':''}</div></div></div>`;
- const panel=item.querySelector('.drawer'),toggle=item.firstElementChild;
- panel.inert=!ev.wedding;
- toggle.onclick=()=>{panel.inert=!panel.inert;toggle.setAttribute('aria-expanded',String(!panel.inert))};
- item.querySelector('.actions button').onclick=()=>downloadICS(ev);
+ item.className='reveal';
+ item.innerHTML=`<div lang="te">${te}</div><h3>${name}</h3>
+ <div class="day">${date}</div><strong>${time}</strong>
+ <address><b>${place}</b>${address}</address>
+ <div class="actions"><a href="${dir}" target="_blank" rel="noopener">Get Directions ↗</a><button>Add to Calendar</button></div>`;
+ item.querySelector('button').onclick=()=>downloadICS(ev);
  $('events').append(item);
+ return ev;
 });
 const observe=new IntersectionObserver(entries=>entries.forEach(({isIntersecting,target})=>{if(isIntersecting){target.classList.add('in');observe.unobserve(target)}}),{threshold:.08});
-const song=$('song');song.volume=.55;
-function sound(){if(song.paused)song.play().catch(sync);else song.pause()}
-function sync(){$('sound').setAttribute('aria-pressed',String(!song.paused));$('sound').setAttribute('aria-label',song.paused?'Play music':'Pause music')}
-song.onplaying=song.onpause=sync;$('sound').onclick=sound;
+
+const song=$('song'), sound=$('sound');
+song.volume=.55;
+let wantsMusic=true;
+function syncSound(){
+ const audible=!song.paused && !song.muted && !song.error;
+ sound.setAttribute('aria-pressed',String(audible));
+ sound.setAttribute('aria-label',audible?'Mute music':song.muted?'Unmute music':'Play music');
+}
+function playSong(){
+ song.muted=false;
+ song.play().catch(syncSound);
+}
+for(const event of ['playing','pause','volumechange','error'])song.addEventListener(event,syncSound);
+sound.onclick=()=>{
+ wantsMusic=song.paused||song.muted;
+ if(wantsMusic)playSong();
+ else song.muted=true;
+ syncSound();
+};
+let timer;
+const nudge=$('next');
+function idle(){
+ clearTimeout(timer);
+ nudge.hidden=true;
+ if(!$('cover').hidden||$('viewer').open)return;
+ timer=setTimeout(()=>{if(scrollY+innerHeight<document.documentElement.scrollHeight-45){nudge.hidden=false;timer=setTimeout(()=>{if(!nudge.matches(':focus'))nudge.hidden=true},4300)}},5000);
+}
+for(const event of ['scroll','resize','pointerdown','keydown'])window.addEventListener(event,e=>{if(!nudge.contains(e.target instanceof Node?e.target:null))idle()},{passive:true});
+nudge.onclick=()=>{
+ const next=[...document.querySelectorAll('.intro,section,article')].map(el=>el.getBoundingClientRect().top).find(y=>y>innerHeight*.24);
+ scrollBy({top:Math.min(innerHeight*.8,(next||innerHeight)-36),behavior:reduced.matches?'instant':'smooth'});
+ idle();
+};
 for(let i=0;i<25;i++){
  const p=document.createElement('i'),size=6+Math.random()*10;
  p.style.cssText='width:'+size+'px;height:'+size*.65+'px;left:'+(i%2?Math.random()*31:69+Math.random()*30)+'%;--time:'+(9+Math.random()*10)+'s;animation-delay:-'+Math.random()*19+'s';
@@ -89,13 +93,14 @@ function shower(){
  }
 }
 $('enter').onclick=()=>{
+ if(wantsMusic)playSong();
  $('enter').disabled=true;$('inside').hidden=false;window.scrollTo({top:0,behavior:'instant'});
- $('cover').classList.add('opening');sound();shower();
+ $('cover').classList.add('opening');shower();
  document.querySelectorAll('.reveal').forEach(el=>observe.observe(el));
- setTimeout(()=>{$('cover').hidden=true;$('home').focus({preventScroll:true});$('petals').style.opacity='.32'},reduced.matches?0:1550)
+ setTimeout(()=>{$('cover').hidden=true;$('home').focus({preventScroll:true});$('petals').style.opacity='.32';idle()},reduced.matches?0:1550)
 };
 $('replay').onclick=()=>{
- song.pause();song.currentTime=0;$('inside').hidden=true;
+ song.pause();song.currentTime=0;clearTimeout(timer);$('inside').hidden=true;
  document.querySelectorAll('.reveal').forEach(el=>{observe.unobserve(el);el.classList.remove('in')});
  $('cover').classList.remove('opening');$('cover').hidden=false;$('enter').disabled=false;
  $('petals').style.opacity='1';history.replaceState(null,'',location.pathname);$('enter').focus({preventScroll:true});
@@ -105,6 +110,6 @@ const wedding=EVENTS.find(ev=>ev.wedding);
 $('save').onclick=()=>downloadICS(wedding);
 $('route').href=wedding.dir;
 const viewer=$('viewer');
-$('portrait').onclick=()=>viewer.showModal();
+$('portrait').onclick=()=>{viewer.showModal();idle()};viewer.onclose=idle;
 viewer.onclick=e=>{if(e.target.tagName!=="IMG")viewer.close()};
 })();
