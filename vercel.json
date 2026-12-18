@@ -1,0 +1,24 @@
+{
+  "rewrites": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "family.hindukalyanam.in"
+        }
+      ],
+      "destination": "/family-invitation/index.html"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "guests.hindukalyanam.in"
+        }
+      ],
+      "destination": "/guest-invitation/index.html"
+    }
+  ]
+}
