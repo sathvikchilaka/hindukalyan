@@ -1,24 +1,27 @@
 {
-  "rewrites": [
+  "routes": [
     {
-      "source": "/",
+      "src": "/",
       "has": [
         {
           "type": "host",
           "value": "family.hindukalyanam.in"
         }
       ],
-      "destination": "/family-invitation/index.html"
+      "dest": "/family-invitation/index.html"
     },
     {
-      "source": "/",
+      "src": "/",
       "has": [
         {
           "type": "host",
           "value": "guests.hindukalyanam.in"
         }
       ],
-      "destination": "/guest-invitation/index.html"
+      "dest": "/guest-invitation/index.html"
+    },
+    {
+      "handle": "filesystem"
     }
   ]
 }
