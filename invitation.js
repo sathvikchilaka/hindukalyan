@@ -38,7 +38,7 @@ const EVENTS=JSON.parse($('dates').textContent).map(([name,te,date,time,place,ad
  item.innerHTML=`<div lang="te">${te}</div><h3>${name}</h3>
  <div class="day">${date}</div><strong>${time}</strong>
  <address><b>${place}</b>${address}</address>
- <div class="actions"><a href="${dir}" target="_blank" rel="noopener">Get Directions ↗</a><button>Add to Calendar</button></div>`;
+ <div class="actions"><a href="${dir}" target="_blank" rel="noopener">Get Directions</a><button>Add to Calendar</button></div>`;
  item.querySelector('button').onclick=()=>downloadICS(ev);
  $('events').append(item);
  return ev;

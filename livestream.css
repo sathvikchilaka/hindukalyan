@@ -1,0 +1,44 @@
+/* Wedding broadcast */
+.broadcast{position:relative;display:flex;justify-content:center;align-items:center;gap:8px;margin:24px auto 0;font:400 clamp(14px,1.8svh,17px)/1.25 Marcellus,Georgia,serif;color:#721c36}
+.broadcast a,.broadcast button{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:46px;border-radius:40px;border:1px solid #bb8c46;background:linear-gradient(115deg,#fffcf4,#fff1d4);box-shadow:0 3px 9px #78491717,inset 0 0 0 2px #fffbef;color:inherit;font:inherit;cursor:pointer;text-decoration:none;transition:box-shadow .25s,transform .25s}
+.broadcast a{gap:10px;padding:8px 19px;white-space:nowrap}
+.broadcast button{padding:0;width:46px;flex:none}
+.broadcast svg{width:20px;height:20px;flex:none}
+.broadcast a svg{width:24px;color:#951c37}
+.broadcast :is(a,button):focus-visible{outline:2px solid #7a1836;outline-offset:3px}
+.broadcast :is(a,button):active{transform:scale(.96)}
+@media(hover:hover){.broadcast :is(a,button):hover{box-shadow:0 4px 14px #78491733;transform:translateY(-2px)}}
+.broadcast output:not(:empty){position:absolute;bottom:calc(100% + 6px);left:50%;translate:-50% 0;white-space:nowrap;padding:7px 15px;border-radius:24px;color:#fff9ec;background:#691a31;font:14px Georgia;z-index:1}
+.covertext .broadcast{margin-top:clamp(12px,1.8svh,22px);animation-delay:.55s}
+.covertext .broadcast a{min-height:44px;padding:6px 18px}
+.covertext .tag{margin-top:1.3svh}
+#cover .covertext{top:57%}
+#cover h1{font-size:min(9svh,8vw)}
+#cover #enter{margin-top:2svh}
+.arch .broadcast{margin-top:30px}
+@media(max-aspect-ratio:4/5){
+ #cover .covertext{top:53%}
+ #cover h1{font-size:min(14vw,8.8svh);margin:2svh auto}
+ #cover #enter{margin-top:2.7svh}
+ .covertext .broadcast{margin-top:2.1svh}
+}
+@media(max-height:740px){
+ .covertext .tag{display:none}
+ #cover .crest{width:8svh;height:8svh;margin-bottom:1.6svh}
+}
+@media(max-width:380px){
+ .broadcast{font-size:13px;gap:6px}
+ .broadcast a{padding-inline:12px;gap:7px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .covertext .broadcast{display:inline-flex;margin:0 0 0 16px;vertical-align:middle}
+ #cover #enter{vertical-align:middle;margin:0;height:44px}
+ #cover .date{margin-bottom:3svh}
+ #cover h1{margin:1svh 0}
+}
+@media(max-height:540px) and (min-aspect-ratio:1/1) and (max-aspect-ratio:3/2){
+ #cover .crest{display:none}
+ #cover #enter,.covertext .broadcast a{padding-inline:10px;gap:5px;font-size:12px}
+ .covertext .broadcast{margin-left:6px}
+}
+@media(prefers-reduced-motion:reduce){.broadcast a,.broadcast button{transition:none}}

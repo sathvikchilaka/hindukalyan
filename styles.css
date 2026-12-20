@@ -254,3 +254,11 @@ h1{font-size:10svh}
 }
 @media(max-width:600px){#sound{right:7px;top:max(7px,env(safe-area-inset-top))}article address{max-width:74vw}}
 #enter:focus-visible{outline:3px solid #75132e;outline-offset:5px}
+#route,.actions a{display:inline-flex;align-items:center;justify-content:center;gap:.42em;white-space:nowrap}
+#route::before,.actions a::before{
+ content:"";width:1.18em;height:1.18em;background:currentColor;
+ -webkit-mask:url(assets/map-pin.svg) center/contain no-repeat;
+ mask:url(assets/map-pin.svg) center/contain no-repeat
+}
+.actions a::before{background:#ffe1a5}
+@media(max-width:360px){.actions>*{padding-inline:9px}}
